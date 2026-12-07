@@ -1,0 +1,274 @@
+
+/* ==============================
+   Staff Layout
+============================== */
+
+.staff-layout {
+  --staff-sidebar-width: 276px;
+  --staff-header-height: 60px;
+  --staff-layout-bg: #18171c;
+
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background-color: var(--staff-layout-bg);
+  color: #f2eff8;
+
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.staff-layout * {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   Sidebar Wrapper
+============================== */
+
+.staff-layout-sidebar {
+  width: var(--staff-sidebar-width);
+  min-width: var(--staff-sidebar-width);
+  flex-shrink: 0;
+}
+
+/* ==============================
+   Main Content
+============================== */
+
+.staff-layout-content {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background-color: var(--staff-layout-bg);
+}
+
+/* ==============================
+   Mobile Header
+============================== */
+
+.staff-mobile-header {
+  display: none;
+}
+
+/* ==============================
+   Mobile Menu Button
+============================== */
+
+.staff-menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  background-color: #25212e;
+  color: #f2eff8;
+
+  border: 1px solid #35323e;
+  border-radius: 8px;
+
+  font-size: 22px;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.staff-menu-toggle:hover {
+  background-color: #353043;
+}
+
+/* ==============================
+   Mobile Logo
+============================== */
+
+.staff-mobile-logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.staff-mobile-logo span:first-child {
+  color: #ffffff;
+}
+
+.staff-mobile-logo span:last-child {
+  color: #a981f5;
+}
+
+/* ==============================
+   Mobile Overlay
+============================== */
+
+.staff-sidebar-overlay {
+  display: none;
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .staff-layout {
+    --staff-sidebar-width: 250px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .staff-layout {
+    display: block;
+    --staff-header-height: 60px;
+  }
+
+  /* Mobile Header */
+
+  .staff-mobile-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 1100;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    height: var(--staff-header-height);
+    padding: 10px 16px;
+
+    background-color: #111014;
+    border-bottom: 1px solid #35323e;
+  }
+
+  /* Sidebar Wrapper */
+
+  .staff-layout-sidebar {
+    width: 0;
+    min-width: 0;
+  }
+
+  /* Mobile Sidebar */
+
+  .staff-layout-sidebar .staff-sidebar {
+    position: fixed;
+    top: var(--staff-header-height);
+    left: 0;
+
+    height: calc(100vh - var(--staff-header-height));
+    height: calc(100dvh - var(--staff-header-height));
+
+    z-index: 1050;
+
+    transform: translateX(-100%);
+    visibility: hidden;
+
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  /* Open Sidebar */
+
+  .staff-layout-sidebar.sidebar-open .staff-sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* Overlay */
+
+  .staff-sidebar-overlay {
+    display: block;
+
+    position: fixed;
+    top: var(--staff-header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1040;
+
+    animation: staff-overlay-fade 0.2s ease;
+  }
+
+  /* Main Content */
+
+  .staff-layout-content {
+    width: 100%;
+    min-width: 0;
+
+    padding-top: var(--staff-header-height);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .staff-layout {
+    --staff-header-height: 56px;
+  }
+
+  .staff-mobile-header {
+    padding: 8px 12px;
+    gap: 12px;
+  }
+
+  .staff-mobile-logo {
+    font-size: 18px;
+  }
+
+  .staff-menu-toggle {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+}
+
+/* ==============================
+   Overlay Animation
+============================== */
+
+@keyframes staff-overlay-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==============================
+   Focus Styles
+============================== */
+
+.staff-menu-toggle:focus-visible {
+  outline: 2px solid #a78bea;
+  outline-offset: 3px;
+}

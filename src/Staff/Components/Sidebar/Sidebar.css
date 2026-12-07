@@ -1,0 +1,325 @@
+
+/* ==============================
+   Staff Sidebar
+============================== */
+
+.staff-sidebar {
+  --staff-sidebar-bg: #111014;
+  --staff-sidebar-text: #f5f3f9;
+  --staff-sidebar-muted: #898592;
+  --staff-sidebar-primary: #a580ef;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  width: 276px;
+  min-width: 276px;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 0 14px;
+  background-color: var(--staff-sidebar-bg);
+  color: var(--staff-sidebar-text);
+
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  overflow-y: auto;
+  color-scheme: dark;
+}
+
+.staff-sidebar * {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   Sidebar Logo
+============================== */
+
+.staff-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  height: 72px;
+  padding-left: 10px;
+
+  font-size: 20px;
+  font-weight: 700;
+
+  flex-shrink: 0;
+}
+
+.staff-logo-highlight {
+  color: #a981f5;
+}
+
+/* ==============================
+   Navigation
+============================== */
+
+.staff-sidebar-navigation {
+  padding-top: 5px;
+}
+
+.staff-sidebar-section-title {
+  margin: 12px 10px 10px;
+  color: var(--staff-sidebar-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ==============================
+   Navigation Links
+============================== */
+
+.staff-sidebar-link {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 11px;
+  margin-bottom: 3px;
+
+  border-radius: 9px;
+
+  color: #e1deea;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.staff-sidebar-link:hover {
+  background-color: #25212e;
+  color: #ffffff;
+}
+
+/* ==============================
+   Active Navigation Link
+============================== */
+
+.staff-sidebar-link.active {
+  background-color: var(--staff-sidebar-primary);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ==============================
+   Logout Section
+============================== */
+
+.staff-sidebar-logout {
+  margin-top: 12px;
+}
+
+.staff-logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: 100%;
+  min-height: 46px;
+  padding: 10px;
+
+  background-color: #38272e;
+  color: #ffaaa9;
+
+  border: 1px solid #67404c;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.staff-logout-button:hover {
+  background-color: #4a3039;
+}
+
+.staff-logout-button span {
+  font-size: 19px;
+}
+
+/* ==============================
+   Bottom Preview Section
+============================== */
+
+.staff-sidebar-bottom {
+  margin-top: auto;
+  padding: 14px 10px 28px;
+  border-top: 1px solid #35323e;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  flex-shrink: 0;
+}
+
+.staff-sidebar-bottom label {
+  color: #d1cbd9;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ==============================
+   Preview Dropdown
+============================== */
+
+.staff-sidebar-bottom select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+
+  background-color: #22202a;
+  color: #f2eff8;
+
+  border: 1px solid #35323e;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+  cursor: pointer;
+
+  transition: border-color 0.2s ease;
+}
+
+.staff-sidebar-bottom select:focus {
+  border-color: var(--staff-sidebar-primary);
+}
+
+.staff-sidebar-bottom select option {
+  background-color: #22202a;
+  color: #f2eff8;
+}
+
+/* ==============================
+   Focus Styles
+============================== */
+
+.staff-sidebar-link:focus-visible,
+.staff-logout-button:focus-visible {
+  outline: 2px solid var(--staff-sidebar-primary);
+  outline-offset: 2px;
+}
+
+/* ==============================
+   Scrollbar
+============================== */
+
+.staff-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.staff-sidebar::-webkit-scrollbar-thumb {
+  background-color: #393440;
+  border-radius: 10px;
+}
+
+.staff-sidebar::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .staff-sidebar {
+    width: 250px;
+    min-width: 250px;
+  }
+
+  .staff-sidebar-logo {
+    font-size: 19px;
+  }
+
+  .staff-sidebar-link {
+    font-size: 15px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .staff-sidebar {
+    width: 250px;
+    min-width: 250px;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .staff-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .staff-sidebar-bottom {
+    padding-bottom: 20px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .staff-sidebar {
+    width: 260px;
+    min-width: 260px;
+  }
+
+  .staff-sidebar-logo {
+    height: 65px;
+    font-size: 20px;
+  }
+
+  .staff-sidebar-link {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .staff-logout-button {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .staff-sidebar-bottom select {
+    height: 44px;
+    font-size: 16px;
+  }
+
+}
+
+/* Short Screen Responsive */
+
+@media screen and (max-height: 500px) {
+
+  .staff-sidebar-bottom {
+    margin-top: 24px;
+  }
+
+}

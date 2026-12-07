@@ -1,0 +1,291 @@
+
+/* Main Dashboard */
+
+.dashboard {
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 0 30px;
+  box-sizing: border-box;
+  color: #f5f3f9;
+  font-family: Arial, sans-serif;
+}
+
+/* Preview Notice */
+
+.dashboard-notice {
+  width: 100%;
+  padding: 15px 16px;
+  background: #302943;
+  border-radius: 13px;
+  color: #eee9fa;
+  font-size: 16px;
+  box-sizing: border-box;
+  margin-bottom: 25px;
+}
+
+/* Header */
+
+.dashboard-header {
+  margin-bottom: 23px;
+}
+
+.dashboard-header h1 {
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: #f7f5fa;
+}
+
+.dashboard-header p {
+  font-size: 17px;
+  color: #aaa4b7;
+  margin: 0;
+}
+
+/* Statistics Cards */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 19px;
+}
+
+.stat-card {
+  background: #211f29;
+  border: 1px solid #393541;
+  border-radius: 15px;
+  padding: 22px 16px;
+  min-height: 105px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-card p {
+  color: #aaa4b8;
+  font-size: 15px;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+.stat-card h2 {
+  color: #f7f5fa;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Dashboard Panels */
+
+.dashboard-panel {
+  background: #211f29;
+  border: 1px solid #393541;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 19px;
+  box-sizing: border-box;
+}
+
+.dashboard-panel h3 {
+  color: #f6f3fa;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+/* Quick Actions */
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.action-buttons button {
+  padding: 13px 17px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.new-sale-btn {
+  background: #a580ef;
+  color: #fff;
+}
+
+.new-sale-btn:hover {
+  background: #9169e2;
+}
+
+.close-day-btn {
+  background: #302943;
+  color: #a984f5;
+}
+
+.close-day-btn:hover {
+  background: #3b3151;
+}
+
+/* Transactions Table */
+
+.transactions-panel {
+  overflow: hidden;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.transactions-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.transactions-table th {
+  padding: 12px 11px;
+  color: #aaa4b8;
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 1px solid #3a3642;
+  white-space: nowrap;
+}
+
+.transactions-table td {
+  padding: 16px 11px;
+  color: #f0edf5;
+  font-size: 15px;
+  border-bottom: 1px solid #393541;
+  white-space: nowrap;
+}
+
+.transactions-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.transactions-table tbody tr:hover {
+  background: #292631;
+}
+
+/* Payment Details */
+
+.payment-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* Status */
+
+.status-paid {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #123c2c;
+  color: #48d99b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-notice {
+    font-size: 14px;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding-bottom: 20px;
+  }
+
+  .dashboard-notice {
+    padding: 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+
+  .dashboard-header p {
+    font-size: 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    min-height: 95px;
+    padding: 15px 12px;
+  }
+
+  .stat-card p {
+    font-size: 13px;
+  }
+
+  .stat-card h2 {
+    font-size: 21px;
+  }
+
+  .dashboard-panel {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  .dashboard-panel h3 {
+    font-size: 17px;
+  }
+
+  .action-buttons button {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .transactions-table {
+    min-width: 950px;
+  }
+
+  .transactions-table th,
+  .transactions-table td {
+    padding: 13px 10px;
+    font-size: 13px;
+  }
+}
+
+/* Extra Small Mobile */
+
+@media (max-width: 360px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

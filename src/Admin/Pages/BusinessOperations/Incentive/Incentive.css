@@ -1,0 +1,408 @@
+
+/* ==============================
+   Incentive Page
+============================== */
+
+.incentive-page {
+  --incentive-bg: #18171c;
+  --incentive-card: #22202a;
+  --incentive-border: #35323e;
+  --incentive-primary: #a78bea;
+  --incentive-text: #f2eff8;
+  --incentive-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+  background-color: var(--incentive-bg);
+  color: var(--incentive-text);
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.incentive-page * {
+  box-sizing: border-box;
+}
+
+.incentive-page button,
+.incentive-page input,
+.incentive-page select {
+  font-family: inherit;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.incentive-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+  background-color: #2d263f;
+  color: var(--incentive-text);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.incentive-header {
+  margin-bottom: 20px;
+}
+
+.incentive-header h1 {
+  margin: 0 0 8px;
+  color: var(--incentive-text);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.incentive-header p {
+  margin: 0;
+  color: var(--incentive-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Incentive Form Container
+============================== */
+
+.incentive-form-container {
+  width: 100%;
+  min-width: 0;
+  padding: 20px 16px 16px;
+  background-color: var(--incentive-card);
+  border: 1px solid var(--incentive-border);
+  border-radius: 12px;
+}
+
+/* ==============================
+   Form Grid
+============================== */
+
+.incentive-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* ==============================
+   Form Fields
+============================== */
+
+.incentive-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.incentive-field label {
+  color: var(--incentive-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.incentive-field input,
+.incentive-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+  background-color: var(--incentive-card);
+  color: var(--incentive-text);
+  border: 1px solid var(--incentive-border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.incentive-field input:focus,
+.incentive-field select:focus {
+  border-color: var(--incentive-primary);
+}
+
+.incentive-field input::placeholder {
+  color: #797582;
+}
+
+/* ==============================
+   Staff Dropdown
+============================== */
+
+.incentive-field select {
+  cursor: pointer;
+}
+
+.incentive-field select option {
+  background-color: var(--incentive-card);
+  color: var(--incentive-text);
+}
+
+/* ==============================
+   Date Picker
+============================== */
+
+.incentive-field input[type='date'] {
+  cursor: pointer;
+}
+
+.incentive-field input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+/* ==============================
+   Remove Number Input Arrows
+============================== */
+
+.incentive-field input[type='number']::-webkit-inner-spin-button,
+.incentive-field input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.incentive-field input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* ==============================
+   Remarks Field
+============================== */
+
+.incentive-remarks {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* ==============================
+   Action Buttons
+============================== */
+
+.incentive-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ==============================
+   Save Incentive Button
+============================== */
+
+.incentive-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 12px 16px;
+  background-color: var(--incentive-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.incentive-primary-btn:hover {
+  background-color: #9675dc;
+}
+
+.incentive-primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==============================
+   Cancel Button
+============================== */
+
+.incentive-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 12px 14px;
+  background-color: #302640;
+  color: #b296f4;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.incentive-secondary-btn:hover {
+  background-color: #403254;
+  color: #d0b9ff;
+}
+
+/* ==============================
+   Focus Styles
+============================== */
+
+.incentive-page button:focus-visible,
+.incentive-page a:focus-visible {
+  outline: 2px solid var(--incentive-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Small Desktop Responsive
+============================== */
+
+@media screen and (max-width: 1280px) {
+
+  .incentive-page {
+    padding: 22px;
+  }
+
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .incentive-page {
+    padding: 22px 20px;
+  }
+
+  .incentive-header h1 {
+    font-size: 23px;
+  }
+
+  .incentive-form-container {
+    padding: 16px;
+  }
+
+  .incentive-form-grid {
+    gap: 12px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .incentive-page {
+    padding: 16px;
+  }
+
+  .incentive-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .incentive-header {
+    margin-bottom: 18px;
+  }
+
+  .incentive-header h1 {
+    font-size: 22px;
+  }
+
+  .incentive-header p {
+    font-size: 13px;
+  }
+
+  .incentive-form-container {
+    padding: 14px;
+  }
+
+  .incentive-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .incentive-form-grid .incentive-field:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .incentive-field label {
+    font-size: 13px;
+  }
+
+  .incentive-field input,
+  .incentive-field select {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .incentive-primary-btn,
+  .incentive-secondary-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .incentive-page {
+    padding: 12px;
+  }
+
+  .incentive-header h1 {
+    font-size: 20px;
+  }
+
+  .incentive-header p {
+    line-height: 1.6;
+  }
+
+  .incentive-form-container {
+    padding: 14px 12px;
+  }
+
+  .incentive-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .incentive-form-grid .incentive-field:last-child {
+    grid-column: auto;
+  }
+
+  .incentive-remarks {
+    margin-bottom: 16px;
+  }
+
+  .incentive-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .incentive-primary-btn,
+  .incentive-secondary-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+}

@@ -1,0 +1,620 @@
+
+/* ==============================
+   Staff Receive Payment Page
+============================== */
+
+.staff-rp-page {
+  --srp-bg: #18171c;
+  --srp-card: #22202a;
+  --srp-border: #35323e;
+  --srp-primary: #a78bea;
+  --srp-text: #f2eff8;
+  --srp-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+
+  background-color: var(--srp-bg);
+  color: var(--srp-text);
+
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.staff-rp-page * {
+  box-sizing: border-box;
+}
+
+.staff-rp-page button,
+.staff-rp-page input {
+  font-family: inherit;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.staff-rp-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+
+  background-color: #2d263f;
+  color: var(--srp-text);
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.staff-rp-header {
+  margin-bottom: 20px;
+}
+
+.staff-rp-header h1 {
+  margin: 0 0 8px;
+
+  color: var(--srp-text);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.staff-rp-header p {
+  margin: 0;
+
+  color: var(--srp-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Common Card
+============================== */
+
+.staff-rp-card {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+
+  background-color: var(--srp-card);
+
+  border: 1px solid var(--srp-border);
+  border-radius: 12px;
+}
+
+.staff-rp-card h2 {
+  margin: 0 0 16px;
+
+  color: var(--srp-text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ==============================
+   Customer and Sale Details
+============================== */
+
+.staff-rp-details {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 2px;
+}
+
+.staff-rp-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  padding: 8px 0;
+}
+
+.staff-rp-detail-row span {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.staff-rp-detail-row span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.staff-rp-detail-row span:last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+  max-width: 55%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==============================
+   Pending Amount
+============================== */
+
+.staff-rp-detail-row .staff-rp-pending-amount {
+  color: #ff9995;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* ==============================
+   Payment Input Grid
+============================== */
+
+.staff-rp-payment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* ==============================
+   Payment Fields
+============================== */
+
+.staff-rp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.staff-rp-field label {
+  color: var(--srp-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.staff-rp-field input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+
+  background-color: var(--srp-card);
+  color: var(--srp-text);
+
+  border: 1px solid var(--srp-border);
+  border-radius: 8px;
+
+  font-size: 15px;
+  outline: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.staff-rp-field input:focus {
+  border-color: var(--srp-primary);
+}
+
+.staff-rp-field input::placeholder {
+  color: #797582;
+}
+
+/* Remove Number Input Arrows */
+
+.staff-rp-field input[type='number']::-webkit-inner-spin-button,
+.staff-rp-field input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.staff-rp-field input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* ==============================
+   Payment Information Banner
+============================== */
+
+.staff-rp-info {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 16px;
+
+  background-color: #2d263f;
+  color: var(--srp-text);
+
+  border-radius: 9px;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Primary Button
+============================== */
+
+.staff-rp-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 12px 16px;
+
+  background-color: var(--srp-primary);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.staff-rp-primary-btn:hover {
+  background-color: #9675dc;
+}
+
+.staff-rp-primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==============================
+   Payment History Table Wrapper
+============================== */
+
+.staff-rp-table-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==============================
+   Table Scrollbar
+============================== */
+
+.staff-rp-table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.staff-rp-table-wrapper::-webkit-scrollbar-track {
+  background-color: var(--srp-bg);
+  border-radius: 10px;
+}
+
+.staff-rp-table-wrapper::-webkit-scrollbar-thumb {
+  background-color: #494052;
+  border-radius: 10px;
+}
+
+/* ==============================
+   Payment History Table
+============================== */
+
+.staff-rp-table {
+  width: 100%;
+  min-width: 550px;
+
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.staff-rp-table th {
+  padding: 13px 10px;
+
+  color: var(--srp-muted);
+  font-size: 14px;
+  font-weight: 500;
+
+  border-bottom: 1px solid var(--srp-border);
+  white-space: nowrap;
+}
+
+.staff-rp-table td {
+  padding: 12px 10px;
+
+  color: var(--srp-text);
+  font-size: 14px;
+  line-height: 1.5;
+
+  border-bottom: 1px solid var(--srp-border);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.staff-rp-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.staff-rp-table tbody tr:hover {
+  background-color: #282530;
+}
+
+/* ==============================
+   Table Column Widths
+============================== */
+
+.staff-rp-table th:nth-child(1) {
+  width: 23%;
+}
+
+.staff-rp-table th:nth-child(2) {
+  width: 12%;
+}
+
+.staff-rp-table th:nth-child(3) {
+  width: 28%;
+}
+
+.staff-rp-table th:nth-child(4) {
+  width: 12%;
+}
+
+.staff-rp-table th:nth-child(5) {
+  width: 25%;
+}
+
+/* ==============================
+   Footer
+============================== */
+
+.staff-rp-footer {
+  display: flex;
+  align-items: center;
+}
+
+/* ==============================
+   Back Button
+============================== */
+
+.staff-rp-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 12px 16px;
+
+  background-color: #302640;
+  color: #b296f4;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.staff-rp-secondary-btn:hover {
+  background-color: #403254;
+  color: #d0b9ff;
+}
+
+/* ==============================
+   Focus Styles
+============================== */
+
+.staff-rp-page button:focus-visible,
+.staff-rp-page a:focus-visible {
+  outline: 2px solid var(--srp-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Small Desktop Responsive
+============================== */
+
+@media screen and (max-width: 1280px) {
+
+  .staff-rp-page {
+    padding: 22px;
+  }
+
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .staff-rp-page {
+    padding: 22px 20px;
+  }
+
+  .staff-rp-header h1 {
+    font-size: 23px;
+  }
+
+  .staff-rp-card {
+    padding: 16px;
+  }
+
+  .staff-rp-detail-row span {
+    font-size: 14px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .staff-rp-page {
+    padding: 16px;
+  }
+
+  .staff-rp-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .staff-rp-header {
+    margin-bottom: 18px;
+  }
+
+  .staff-rp-header h1 {
+    font-size: 22px;
+  }
+
+  .staff-rp-header p {
+    font-size: 13px;
+  }
+
+  .staff-rp-card {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .staff-rp-card h2 {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
+  .staff-rp-detail-row {
+    padding: 8px 0;
+    gap: 12px;
+  }
+
+  .staff-rp-detail-row span {
+    font-size: 14px;
+  }
+
+  .staff-rp-detail-row .staff-rp-pending-amount {
+    font-size: 17px;
+  }
+
+  .staff-rp-payment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .staff-rp-payment-grid .staff-rp-field:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .staff-rp-field label {
+    font-size: 13px;
+  }
+
+  .staff-rp-field input {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .staff-rp-info {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .staff-rp-primary-btn,
+  .staff-rp-secondary-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .staff-rp-table th,
+  .staff-rp-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .staff-rp-page {
+    padding: 12px;
+  }
+
+  .staff-rp-header h1 {
+    font-size: 20px;
+  }
+
+  .staff-rp-card {
+    padding: 14px 12px;
+    border-radius: 10px;
+  }
+
+  .staff-rp-card h2 {
+    font-size: 16px;
+  }
+
+  .staff-rp-detail-row {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+  }
+
+  .staff-rp-detail-row span {
+    font-size: 13px;
+  }
+
+  .staff-rp-detail-row span:last-child {
+    max-width: 55%;
+  }
+
+  .staff-rp-detail-row .staff-rp-pending-amount {
+    font-size: 16px;
+  }
+
+  .staff-rp-payment-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .staff-rp-payment-grid .staff-rp-field:last-child {
+    grid-column: auto;
+  }
+
+  .staff-rp-info {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .staff-rp-primary-btn,
+  .staff-rp-secondary-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .staff-rp-footer {
+    width: 100%;
+  }
+
+  .staff-rp-table {
+    min-width: 480px;
+  }
+
+  .staff-rp-table th,
+  .staff-rp-table td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+}

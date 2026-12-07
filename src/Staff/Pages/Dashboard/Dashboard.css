@@ -1,0 +1,539 @@
+
+/* ==============================
+   Staff Dashboard Page
+============================== */
+
+.staff-dashboard-page {
+  --sd-bg: #18171c;
+  --sd-card: #22202a;
+  --sd-border: #35323e;
+  --sd-primary: #a78bea;
+  --sd-text: #f2eff8;
+  --sd-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+
+  background-color: var(--sd-bg);
+  color: var(--sd-text);
+
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.staff-dashboard-page * {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.staff-dashboard-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+
+  background-color: #2d263f;
+  color: var(--sd-text);
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.staff-dashboard-header {
+  margin-bottom: 20px;
+}
+
+.staff-dashboard-header h1 {
+  margin: 0 0 8px;
+
+  color: var(--sd-text);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.staff-dashboard-header p {
+  margin: 0;
+
+  color: var(--sd-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Summary Cards Grid
+============================== */
+
+.staff-dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* ==============================
+   Summary Card
+============================== */
+
+.staff-dashboard-summary-card {
+  min-width: 0;
+  min-height: 112px;
+  padding: 18px 14px 14px;
+
+  background-color: var(--sd-card);
+
+  border: 1px solid var(--sd-border);
+  border-radius: 12px;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.staff-dashboard-summary-card:hover {
+  background-color: #282530;
+  border-color: #494052;
+}
+
+/* ==============================
+   Summary Card Title
+============================== */
+
+.staff-dashboard-card-title {
+  margin: 0 0 8px;
+
+  color: var(--sd-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* ==============================
+   Summary Card Value
+============================== */
+
+.staff-dashboard-card-value {
+  margin: 0;
+
+  color: var(--sd-text);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   Incentive Status
+============================== */
+
+.staff-dashboard-incentive-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 4px;
+  padding: 4px 9px;
+
+  background-color: #493414;
+  color: #d9bd82;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* ==============================
+   Recent Transactions Container
+============================== */
+
+.staff-dashboard-transactions {
+  width: 100%;
+  min-width: 0;
+
+  padding: 18px 16px 16px;
+
+  background-color: var(--sd-card);
+
+  border: 1px solid var(--sd-border);
+  border-radius: 12px;
+}
+
+.staff-dashboard-transactions h2 {
+  margin: 0 0 12px;
+
+  color: var(--sd-text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ==============================
+   Table Wrapper
+============================== */
+
+.staff-dashboard-table-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==============================
+   Table Scrollbar
+============================== */
+
+.staff-dashboard-table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.staff-dashboard-table-wrapper::-webkit-scrollbar-track {
+  background-color: var(--sd-bg);
+  border-radius: 10px;
+}
+
+.staff-dashboard-table-wrapper::-webkit-scrollbar-thumb {
+  background-color: #494052;
+  border-radius: 10px;
+}
+
+/* ==============================
+   Transactions Table
+============================== */
+
+.staff-dashboard-table {
+  width: 100%;
+  min-width: 950px;
+
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.staff-dashboard-table th {
+  padding: 13px 10px;
+
+  color: var(--sd-muted);
+  font-size: 14px;
+  font-weight: 500;
+
+  border-bottom: 1px solid var(--sd-border);
+  white-space: nowrap;
+}
+
+.staff-dashboard-table td {
+  padding: 14px 10px;
+
+  color: var(--sd-text);
+  font-size: 14px;
+  line-height: 1.5;
+
+  vertical-align: middle;
+  border-bottom: 1px solid var(--sd-border);
+  white-space: nowrap;
+}
+
+.staff-dashboard-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.staff-dashboard-table tbody tr:hover {
+  background-color: #282530;
+}
+
+/* ==============================
+   Table Column Widths
+============================== */
+
+.staff-dashboard-table th:nth-child(1) {
+  width: 9%;
+}
+
+.staff-dashboard-table th:nth-child(2) {
+  width: 12%;
+}
+
+.staff-dashboard-table th:nth-child(3) {
+  width: 28%;
+}
+
+.staff-dashboard-table th:nth-child(4) {
+  width: 9%;
+}
+
+.staff-dashboard-table th:nth-child(5) {
+  width: 14%;
+}
+
+.staff-dashboard-table th:nth-child(6) {
+  width: 10%;
+}
+
+.staff-dashboard-table th:nth-child(7) {
+  width: 9%;
+}
+
+.staff-dashboard-table th:nth-child(8) {
+  width: 9%;
+}
+
+/* ==============================
+   Payment Split
+============================== */
+
+.staff-dashboard-payment-split {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Payment Status Badge
+============================== */
+
+.staff-dashboard-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 9px;
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+
+  white-space: nowrap;
+}
+
+/* Paid Status */
+
+.staff-dashboard-status-paid {
+  background-color: #19382b;
+  color: #6ed6a2;
+}
+
+/* Pending Status */
+
+.staff-dashboard-status-pending {
+  background-color: #493414;
+  color: #ffca78;
+}
+
+/* ==============================
+   Small Desktop Responsive
+============================== */
+
+@media screen and (max-width: 1280px) {
+
+  .staff-dashboard-page {
+    padding: 22px;
+  }
+
+  .staff-dashboard-summary {
+    gap: 10px;
+  }
+
+  .staff-dashboard-card-title {
+    font-size: 13px;
+  }
+
+  .staff-dashboard-card-value {
+    font-size: 23px;
+  }
+
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .staff-dashboard-page {
+    padding: 22px 20px;
+  }
+
+  .staff-dashboard-header h1 {
+    font-size: 23px;
+  }
+
+  .staff-dashboard-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .staff-dashboard-summary-card {
+    min-height: 110px;
+    padding: 16px;
+  }
+
+  .staff-dashboard-transactions {
+    padding: 16px 12px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .staff-dashboard-page {
+    padding: 16px;
+  }
+
+  .staff-dashboard-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .staff-dashboard-header {
+    margin-bottom: 18px;
+  }
+
+  .staff-dashboard-header h1 {
+    font-size: 22px;
+  }
+
+  .staff-dashboard-header p {
+    font-size: 13px;
+  }
+
+  .staff-dashboard-summary {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .staff-dashboard-summary-card {
+    min-height: 105px;
+    padding: 14px 12px;
+  }
+
+  .staff-dashboard-card-title {
+    font-size: 13px;
+  }
+
+  .staff-dashboard-card-value {
+    font-size: 22px;
+  }
+
+  .staff-dashboard-transactions {
+    padding: 14px 10px;
+  }
+
+  .staff-dashboard-transactions h2 {
+    font-size: 16px;
+  }
+
+  .staff-dashboard-table {
+    min-width: 850px;
+  }
+
+  .staff-dashboard-table th,
+  .staff-dashboard-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .staff-dashboard-page {
+    padding: 12px;
+  }
+
+  .staff-dashboard-header h1 {
+    font-size: 20px;
+  }
+
+  .staff-dashboard-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .staff-dashboard-summary-card {
+    min-height: 100px;
+    padding: 12px 10px;
+    border-radius: 10px;
+  }
+
+  .staff-dashboard-card-title {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .staff-dashboard-card-value {
+    font-size: 21px;
+  }
+
+  .staff-dashboard-incentive-status {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+
+  .staff-dashboard-transactions {
+    padding: 12px 8px;
+    border-radius: 10px;
+  }
+
+  .staff-dashboard-table {
+    min-width: 800px;
+  }
+
+  .staff-dashboard-table th,
+  .staff-dashboard-table td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .staff-dashboard-payment-split {
+    font-size: 11px;
+  }
+
+  .staff-dashboard-status {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+}
+
+/* ==============================
+   Extra Small Mobile
+============================== */
+
+@media screen and (max-width: 320px) {
+
+  .staff-dashboard-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .staff-dashboard-summary-card {
+    min-height: 90px;
+  }
+
+}

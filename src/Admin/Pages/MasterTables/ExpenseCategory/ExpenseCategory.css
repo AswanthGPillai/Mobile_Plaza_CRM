@@ -1,0 +1,473 @@
+
+/* ==============================
+   Expense Category Page
+============================== */
+
+.expense-category-page {
+  --expense-bg: #18171c;
+  --expense-card: #22202a;
+  --expense-border: #35323e;
+  --expense-primary: #a78bea;
+  --expense-text: #f2eff8;
+  --expense-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+  background-color: var(--expense-bg);
+  color: var(--expense-text);
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.expense-category-page * {
+  box-sizing: border-box;
+}
+
+.expense-category-page button,
+.expense-category-page input {
+  font-family: inherit;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.expense-category-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+  background-color: #2d263f;
+  color: var(--expense-text);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.expense-category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.expense-category-heading {
+  min-width: 0;
+}
+
+.expense-category-heading h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--expense-text);
+}
+
+.expense-category-heading p {
+  margin: 0;
+  color: var(--expense-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Primary Button
+============================== */
+
+.expense-category-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 12px 16px;
+  background-color: var(--expense-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.expense-category-primary-btn:hover {
+  background-color: #9675dc;
+}
+
+.expense-category-primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==============================
+   Add Expense Category Form
+============================== */
+
+.expense-category-form-container {
+  width: 100%;
+  padding: 18px 16px 28px;
+  margin-bottom: 16px;
+  background-color: var(--expense-card);
+  border: 1px solid var(--expense-border);
+  border-radius: 12px;
+}
+
+.expense-category-form-container h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--expense-text);
+}
+
+/* ==============================
+   Form Group
+============================== */
+
+.expense-category-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.expense-category-form-group label {
+  color: var(--expense-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.expense-category-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==============================
+   Category Name Input
+============================== */
+
+.expense-category-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+  background-color: var(--expense-card);
+  color: var(--expense-text);
+  border: 1px solid var(--expense-border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.expense-category-input:focus {
+  border-color: var(--expense-primary);
+}
+
+.expense-category-save-btn {
+  flex-shrink: 0;
+  min-width: 65px;
+  height: 42px;
+}
+
+/* ==============================
+   Table Container
+============================== */
+
+.expense-category-table-container {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  background-color: var(--expense-card);
+  border: 1px solid var(--expense-border);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==============================
+   Expense Category Table
+============================== */
+
+.expense-category-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.expense-category-table th {
+  padding: 13px 10px;
+  color: var(--expense-muted);
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--expense-border);
+}
+
+/* Column Widths */
+
+.expense-category-table th:nth-child(1) {
+  width: 39%;
+}
+
+.expense-category-table th:nth-child(2) {
+  width: 25%;
+}
+
+.expense-category-table th:nth-child(3) {
+  width: 36%;
+}
+
+.expense-category-table td {
+  padding: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--expense-text);
+  border-bottom: 1px solid var(--expense-border);
+}
+
+.expense-category-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.expense-category-table tbody tr:hover {
+  background-color: #282530;
+}
+
+/* ==============================
+   Active Status
+============================== */
+
+.expense-category-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  background-color: #19382b;
+  color: #6ed6a2;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ==============================
+   Deactivate Button
+============================== */
+
+.expense-category-deactivate-btn {
+  padding: 7px 11px;
+  background-color: #302640;
+  color: #b296f4;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.expense-category-deactivate-btn:hover {
+  background-color: #403254;
+}
+
+.expense-category-page button:focus-visible {
+  outline: 2px solid var(--expense-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Scrollbar
+============================== */
+
+.expense-category-table-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.expense-category-table-container::-webkit-scrollbar-thumb {
+  background-color: #494052;
+  border-radius: 10px;
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .expense-category-page {
+    padding: 22px 20px;
+  }
+
+  .expense-category-heading h1 {
+    font-size: 23px;
+  }
+
+  .expense-category-form-container {
+    padding: 16px;
+  }
+
+  .expense-category-table-container {
+    padding: 12px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .expense-category-page {
+    padding: 16px;
+  }
+
+  .expense-category-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .expense-category-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .expense-category-heading h1 {
+    font-size: 22px;
+  }
+
+  .expense-category-heading p {
+    font-size: 13px;
+  }
+
+  .expense-category-primary-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .expense-category-form-container {
+    padding: 14px;
+  }
+
+  .expense-category-form-container h2 {
+    font-size: 16px;
+  }
+
+  .expense-category-form-group label {
+    font-size: 13px;
+  }
+
+  .expense-category-input {
+    font-size: 16px;
+  }
+
+  .expense-category-table-container {
+    padding: 10px;
+  }
+
+  .expense-category-table th,
+  .expense-category-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+  .expense-category-deactivate-btn {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .expense-category-page {
+    padding: 12px;
+  }
+
+  .expense-category-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .expense-category-heading h1 {
+    font-size: 20px;
+  }
+
+  .expense-category-header .expense-category-primary-btn {
+    width: 100%;
+  }
+
+  .expense-category-form-container {
+    padding: 14px 12px;
+  }
+
+  .expense-category-input-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .expense-category-input {
+    flex: none;
+    width: 100%;
+    height: 44px;
+  }
+
+  .expense-category-save-btn {
+    width: 100%;
+  }
+
+  .expense-category-table-container {
+    padding: 6px;
+  }
+
+  .expense-category-table {
+    min-width: 270px;
+  }
+
+  .expense-category-table th,
+  .expense-category-table td {
+    padding: 12px 5px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .expense-category-table th:nth-child(1) {
+    width: 42%;
+  }
+
+  .expense-category-table th:nth-child(2) {
+    width: 23%;
+  }
+
+  .expense-category-table th:nth-child(3) {
+    width: 35%;
+  }
+
+  .expense-category-status {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .expense-category-deactivate-btn {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+}

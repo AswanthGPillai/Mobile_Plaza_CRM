@@ -1,0 +1,383 @@
+
+/* ==============================
+   Stock Page
+============================== */
+
+.stock-page {
+  --stock-bg: #18171c;
+  --stock-card: #22202a;
+  --stock-border: #35323e;
+  --stock-primary: #a78bea;
+  --stock-text: #f2eff8;
+  --stock-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+  background-color: var(--stock-bg);
+  color: var(--stock-text);
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.stock-page * {
+  box-sizing: border-box;
+}
+
+.stock-page button,
+.stock-page input,
+.stock-page select {
+  font-family: inherit;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.stock-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+  background-color: #2d263f;
+  color: var(--stock-text);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.stock-header {
+  margin-bottom: 20px;
+}
+
+.stock-header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--stock-text);
+}
+
+.stock-header p {
+  margin: 0;
+  color: var(--stock-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Stock Card
+============================== */
+
+.stock-card {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px;
+  background-color: var(--stock-card);
+  border: 1px solid var(--stock-border);
+  border-radius: 12px;
+}
+
+/* ==============================
+   Stock Form Grid
+============================== */
+
+.stock-form-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+
+/* ==============================
+   Form Fields
+============================== */
+
+.stock-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.stock-field label {
+  color: var(--stock-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.stock-field input,
+.stock-field select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 10px 12px;
+  background-color: var(--stock-card);
+  color: var(--stock-text);
+  border: 1px solid var(--stock-border);
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.stock-field select {
+  cursor: pointer;
+}
+
+.stock-field select option {
+  background-color: var(--stock-card);
+  color: var(--stock-text);
+}
+
+.stock-field input:focus,
+.stock-field select:focus {
+  border-color: var(--stock-primary);
+}
+
+/* Current Quantity */
+
+.stock-field input[readonly] {
+  cursor: default;
+  opacity: 0.9;
+}
+
+/* Number Input Arrows */
+
+.stock-field input[type='number']::-webkit-inner-spin-button,
+.stock-field input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.stock-field input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* Date Input */
+
+.stock-field input[type='date'] {
+  cursor: pointer;
+}
+
+/* ==============================
+   New Total Preview
+============================== */
+
+.stock-total-preview {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #2d263f;
+  border-radius: 8px;
+  color: var(--stock-muted);
+  font-size: 14px;
+}
+
+.stock-total-preview strong {
+  color: var(--stock-primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ==============================
+   Form Message
+============================== */
+
+.stock-message {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.stock-message.success {
+  background-color: #20362b;
+  color: #8ce0ad;
+  border: 1px solid #315d43;
+}
+
+.stock-message.error {
+  background-color: #3a2529;
+  color: #ff9995;
+  border: 1px solid #63383d;
+}
+
+/* ==============================
+   Form Footer
+============================== */
+
+.stock-form-footer {
+  display: flex;
+  align-items: center;
+  margin-top: 25px;
+}
+
+/* ==============================
+   Save Button
+============================== */
+
+.stock-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 67px;
+  min-height: 41px;
+  padding: 10px 16px;
+  background-color: var(--stock-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.stock-primary-btn:hover {
+  background-color: #9675dc;
+}
+
+.stock-primary-btn:active {
+  transform: scale(0.98);
+}
+
+.stock-page button:focus-visible {
+  outline: 2px solid var(--stock-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .stock-page {
+    padding: 22px 20px;
+  }
+
+  .stock-header h1 {
+    font-size: 23px;
+  }
+
+  .stock-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .stock-page {
+    padding: 16px;
+  }
+
+  .stock-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .stock-header {
+    margin-bottom: 18px;
+  }
+
+  .stock-header h1 {
+    font-size: 22px;
+  }
+
+  .stock-header p {
+    font-size: 13px;
+  }
+
+  .stock-card {
+    padding: 16px;
+  }
+
+  .stock-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .stock-field label {
+    font-size: 13px;
+  }
+
+  .stock-field input,
+  .stock-field select {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .stock-total-preview {
+    font-size: 13px;
+  }
+
+  .stock-form-footer {
+    margin-top: 20px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .stock-page {
+    padding: 12px;
+  }
+
+  .stock-header h1 {
+    font-size: 20px;
+  }
+
+  .stock-card {
+    padding: 14px 12px;
+  }
+
+  .stock-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .stock-field input,
+  .stock-field select {
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .stock-total-preview {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .stock-form-footer {
+    width: 100%;
+  }
+
+  .stock-primary-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+}

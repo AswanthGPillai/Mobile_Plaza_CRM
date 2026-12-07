@@ -1,0 +1,621 @@
+
+/* ==============================
+   Expenses Page
+============================== */
+
+.expenses-page {
+  --expenses-bg: #18171c;
+  --expenses-card: #22202a;
+  --expenses-border: #35323e;
+  --expenses-primary: #a78bea;
+  --expenses-text: #f2eff8;
+  --expenses-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+  background-color: var(--expenses-bg);
+  color: var(--expenses-text);
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.expenses-page * {
+  box-sizing: border-box;
+}
+
+.expenses-page button,
+.expenses-page input,
+.expenses-page select {
+  font-family: inherit;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.expenses-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+  background-color: #2d263f;
+  color: var(--expenses-text);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.expenses-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.expenses-heading {
+  min-width: 0;
+}
+
+.expenses-heading h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--expenses-text);
+}
+
+.expenses-heading p {
+  margin: 0;
+  color: var(--expenses-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Primary Buttons
+============================== */
+
+.expenses-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 12px 16px;
+  background-color: var(--expenses-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.expenses-primary-btn:hover {
+  background-color: #9675dc;
+}
+
+.expenses-primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==============================
+   Secondary Buttons
+============================== */
+
+.expenses-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 12px 14px;
+  background-color: #302640;
+  color: #b296f4;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.expenses-secondary-btn:hover {
+  background-color: #403254;
+}
+
+/* ==============================
+   Add Expense Form Container
+============================== */
+
+.expenses-form-container {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px 28px;
+  margin-bottom: 16px;
+  background-color: var(--expenses-card);
+  border: 1px solid var(--expenses-border);
+  border-radius: 12px;
+}
+
+.expenses-form-container h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--expenses-text);
+}
+
+/* ==============================
+   Expense Form Grid
+============================== */
+
+.expenses-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* ==============================
+   Form Fields
+============================== */
+
+.expenses-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.expenses-field label {
+  color: var(--expenses-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.expenses-field input,
+.expenses-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+  background-color: var(--expenses-card);
+  color: var(--expenses-text);
+  border: 1px solid var(--expenses-border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.expenses-field input:focus,
+.expenses-field select:focus {
+  border-color: var(--expenses-primary);
+}
+
+.expenses-field input::placeholder {
+  color: #797582;
+}
+
+.expenses-field select {
+  cursor: pointer;
+}
+
+.expenses-field select option {
+  background-color: var(--expenses-card);
+  color: var(--expenses-text);
+}
+
+/* ==============================
+   Date Input
+============================== */
+
+.expenses-field input[type='date'] {
+  cursor: pointer;
+}
+
+.expenses-field input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+/* Remove Number Input Arrows */
+
+.expenses-field input[type='number']::-webkit-inner-spin-button,
+.expenses-field input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.expenses-field input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* ==============================
+   Description Row
+============================== */
+
+.expenses-description-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.expenses-description-row .expenses-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.expenses-save-btn {
+  height: 42px;
+  flex-shrink: 0;
+}
+
+/* ==============================
+   Expense History Container
+============================== */
+
+.expenses-list-container {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  background-color: var(--expenses-card);
+  border: 1px solid var(--expenses-border);
+  border-radius: 12px;
+}
+
+/* ==============================
+   Date Filters
+============================== */
+
+.expenses-date-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.expenses-date-field {
+  width: 160px;
+  min-width: 0;
+}
+
+.expenses-quick-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.expenses-quick-filters button {
+  height: 40px;
+}
+
+/* ==============================
+   Table Wrapper
+============================== */
+
+.expenses-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.expenses-table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.expenses-table-wrapper::-webkit-scrollbar-track {
+  background-color: var(--expenses-bg);
+  border-radius: 10px;
+}
+
+.expenses-table-wrapper::-webkit-scrollbar-thumb {
+  background-color: #494052;
+  border-radius: 10px;
+}
+
+/* ==============================
+   Expenses Table
+============================== */
+
+.expenses-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.expenses-table th {
+  padding: 13px 10px;
+  color: var(--expenses-muted);
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--expenses-border);
+  white-space: nowrap;
+}
+
+/* Column Widths */
+
+.expenses-table th:nth-child(1) {
+  width: 22%;
+}
+
+.expenses-table th:nth-child(2) {
+  width: 18%;
+}
+
+.expenses-table th:nth-child(3) {
+  width: 27%;
+}
+
+.expenses-table th:nth-child(4) {
+  width: 18%;
+}
+
+.expenses-table th:nth-child(5) {
+  width: 15%;
+}
+
+.expenses-table td {
+  padding: 11px 10px;
+  color: var(--expenses-text);
+  font-size: 14px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--expenses-border);
+  vertical-align: middle;
+}
+
+.expenses-table td:first-child,
+.expenses-table td:last-child {
+  white-space: nowrap;
+}
+
+.expenses-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.expenses-table tbody tr:hover {
+  background-color: #282530;
+}
+
+/* ==============================
+   Total Amount Row
+============================== */
+
+.expenses-table tfoot td {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--expenses-text);
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--expenses-border);
+}
+
+/* ==============================
+   Focus Styles
+============================== */
+
+.expenses-page button:focus-visible {
+  outline: 2px solid var(--expenses-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Small Desktop Responsive
+============================== */
+
+@media screen and (max-width: 1280px) {
+
+  .expenses-page {
+    padding: 22px;
+  }
+
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .expenses-page {
+    padding: 22px 20px;
+  }
+
+  .expenses-heading h1 {
+    font-size: 23px;
+  }
+
+  .expenses-form-container {
+    padding: 16px;
+  }
+
+  .expenses-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .expenses-list-container {
+    padding: 12px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .expenses-page {
+    padding: 16px;
+  }
+
+  .expenses-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .expenses-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .expenses-heading h1 {
+    font-size: 22px;
+  }
+
+  .expenses-heading p {
+    font-size: 13px;
+  }
+
+  .expenses-primary-btn,
+  .expenses-secondary-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .expenses-form-container {
+    padding: 14px;
+  }
+
+  .expenses-form-container h2 {
+    font-size: 16px;
+  }
+
+  .expenses-field label {
+    font-size: 13px;
+  }
+
+  .expenses-field input,
+  .expenses-field select {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .expenses-save-btn {
+    height: 44px;
+  }
+
+  .expenses-date-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .expenses-date-field {
+    width: 100%;
+  }
+
+  .expenses-quick-filters {
+    grid-column: 1 / -1;
+  }
+
+  .expenses-list-container {
+    padding: 10px;
+  }
+
+  .expenses-table th,
+  .expenses-table td,
+  .expenses-table tfoot td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .expenses-page {
+    padding: 12px;
+  }
+
+  .expenses-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .expenses-heading h1 {
+    font-size: 20px;
+  }
+
+  .expenses-header .expenses-primary-btn {
+    width: 100%;
+  }
+
+  .expenses-form-container {
+    padding: 14px 12px;
+  }
+
+  .expenses-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .expenses-description-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .expenses-save-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .expenses-date-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .expenses-quick-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .expenses-quick-filters button {
+    width: 100%;
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+
+  .expenses-list-container {
+    padding: 10px;
+  }
+
+  .expenses-table {
+    min-width: 500px;
+  }
+
+  .expenses-table th,
+  .expenses-table td,
+  .expenses-table tfoot td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+}

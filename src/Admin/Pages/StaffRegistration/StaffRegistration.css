@@ -1,0 +1,599 @@
+
+/* ==============================
+   Staff Registration Page
+============================== */
+
+.staff-registration-page {
+  --staff-bg: #18171c;
+  --staff-card: #22202a;
+  --staff-border: #35323e;
+  --staff-primary: #a78bea;
+  --staff-text: #f2eff8;
+  --staff-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+  background-color: var(--staff-bg);
+  color: var(--staff-text);
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.staff-registration-page * {
+  box-sizing: border-box;
+}
+
+.staff-registration-page button,
+.staff-registration-page input {
+  font-family: inherit;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.staff-registration-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+  background-color: #2d263f;
+  color: var(--staff-text);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.staff-registration-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.staff-registration-heading {
+  min-width: 0;
+}
+
+.staff-registration-heading h1 {
+  margin: 0 0 8px;
+  color: var(--staff-text);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.staff-registration-heading p {
+  margin: 0;
+  color: var(--staff-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Primary Button
+============================== */
+
+.staff-registration-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 12px 16px;
+  background-color: var(--staff-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.staff-registration-primary-btn:hover {
+  background-color: #9675dc;
+}
+
+.staff-registration-primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==============================
+   Add Staff Form Container
+============================== */
+
+.staff-registration-form-container {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px 28px;
+  margin-bottom: 16px;
+  background-color: var(--staff-card);
+  border: 1px solid var(--staff-border);
+  border-radius: 12px;
+}
+
+.staff-registration-form-container h2 {
+  margin: 0 0 16px;
+  color: var(--staff-text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ==============================
+   Staff Form Grid
+============================== */
+
+.staff-registration-form-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+/* ==============================
+   Form Fields
+============================== */
+
+.staff-registration-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.staff-registration-field label {
+  color: var(--staff-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.staff-registration-field input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+  background-color: var(--staff-card);
+  color: var(--staff-text);
+  border: 1px solid var(--staff-border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.staff-registration-field input:focus {
+  border-color: var(--staff-primary);
+}
+
+.staff-registration-field input::placeholder {
+  color: #797582;
+}
+
+.staff-registration-save-btn {
+  height: 42px;
+}
+
+/* ==============================
+   Common Card
+============================== */
+
+.staff-registration-card {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px 16px;
+  margin-bottom: 16px;
+  background-color: var(--staff-card);
+  border: 1px solid var(--staff-border);
+  border-radius: 12px;
+}
+
+.staff-registration-card h2 {
+  margin: 0 0 12px;
+  color: var(--staff-text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ==============================
+   Table Wrapper
+============================== */
+
+.staff-registration-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.staff-registration-table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.staff-registration-table-wrapper::-webkit-scrollbar-track {
+  background-color: var(--staff-bg);
+  border-radius: 10px;
+}
+
+.staff-registration-table-wrapper::-webkit-scrollbar-thumb {
+  background-color: #494052;
+  border-radius: 10px;
+}
+
+/* ==============================
+   Common Table
+============================== */
+
+.staff-registration-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.staff-registration-table th {
+  padding: 13px 10px;
+  color: var(--staff-muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--staff-border);
+}
+
+.staff-registration-table td {
+  padding: 10px;
+  color: var(--staff-text);
+  font-size: 14px;
+  line-height: 1.5;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--staff-border);
+}
+
+.staff-registration-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.staff-registration-table tbody tr:hover {
+  background-color: #282530;
+}
+
+/* ==============================
+   Staff List Table
+============================== */
+
+.staff-list-table {
+  min-width: 790px;
+}
+
+.staff-list-table th:nth-child(1) {
+  width: 11%;
+}
+
+.staff-list-table th:nth-child(2) {
+  width: 13%;
+}
+
+.staff-list-table th:nth-child(3) {
+  width: 17%;
+}
+
+.staff-list-table th:nth-child(4) {
+  width: 14%;
+}
+
+.staff-list-table th:nth-child(5) {
+  width: 12%;
+}
+
+.staff-list-table th:nth-child(6) {
+  width: 33%;
+}
+
+.staff-list-table td {
+  white-space: nowrap;
+}
+
+/* ==============================
+   Active Status Badge
+============================== */
+
+.staff-registration-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  background-color: #19382b;
+  color: #6ed6a2;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ==============================
+   Staff Table Actions
+============================== */
+
+.staff-registration-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Add Incentive Button */
+
+.staff-registration-incentive-btn {
+  padding: 7px 11px;
+  background-color: var(--staff-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.staff-registration-incentive-btn:hover {
+  background-color: #9675dc;
+}
+
+/* Deactivate Button */
+
+.staff-registration-deactivate-btn {
+  padding: 7px 11px;
+  background-color: #302640;
+  color: #b296f4;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.staff-registration-deactivate-btn:hover {
+  background-color: #403254;
+}
+
+/* ==============================
+   Incentive History Table
+============================== */
+
+.staff-incentive-table {
+  min-width: 500px;
+}
+
+.staff-incentive-table th:nth-child(1) {
+  width: 15%;
+}
+
+.staff-incentive-table th:nth-child(2) {
+  width: 25%;
+}
+
+.staff-incentive-table th:nth-child(3) {
+  width: 19%;
+}
+
+.staff-incentive-table th:nth-child(4) {
+  width: 41%;
+}
+
+.staff-incentive-table td:nth-child(2),
+.staff-incentive-table td:nth-child(3) {
+  white-space: nowrap;
+}
+
+/* ==============================
+   Focus Styles
+============================== */
+
+.staff-registration-page button:focus-visible {
+  outline: 2px solid var(--staff-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Small Desktop Responsive
+============================== */
+
+@media screen and (max-width: 1280px) {
+
+  .staff-registration-page {
+    padding: 22px;
+  }
+
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .staff-registration-page {
+    padding: 22px 20px;
+  }
+
+  .staff-registration-heading h1 {
+    font-size: 23px;
+  }
+
+  .staff-registration-form-container {
+    padding: 16px;
+  }
+
+  .staff-registration-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .staff-registration-save-btn {
+    width: 100%;
+  }
+
+  .staff-registration-card {
+    padding: 16px 12px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .staff-registration-page {
+    padding: 16px;
+  }
+
+  .staff-registration-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .staff-registration-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .staff-registration-heading h1 {
+    font-size: 22px;
+  }
+
+  .staff-registration-heading p {
+    font-size: 13px;
+  }
+
+  .staff-registration-primary-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .staff-registration-form-container {
+    padding: 14px;
+  }
+
+  .staff-registration-form-container h2,
+  .staff-registration-card h2 {
+    font-size: 16px;
+  }
+
+  .staff-registration-field label {
+    font-size: 13px;
+  }
+
+  .staff-registration-field input {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .staff-registration-save-btn {
+    height: 44px;
+  }
+
+  .staff-registration-card {
+    padding: 14px 10px;
+    margin-bottom: 14px;
+  }
+
+  .staff-registration-table th,
+  .staff-registration-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+  .staff-registration-incentive-btn,
+  .staff-registration-deactivate-btn {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .staff-registration-page {
+    padding: 12px;
+  }
+
+  .staff-registration-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .staff-registration-heading h1 {
+    font-size: 20px;
+  }
+
+  .staff-registration-header .staff-registration-primary-btn {
+    width: 100%;
+  }
+
+  .staff-registration-form-container {
+    padding: 14px 12px;
+  }
+
+  .staff-registration-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .staff-registration-save-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .staff-registration-card {
+    padding: 12px 10px;
+  }
+
+  .staff-registration-table th,
+  .staff-registration-table td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .staff-list-table {
+    min-width: 700px;
+  }
+
+  .staff-incentive-table {
+    min-width: 450px;
+  }
+
+  .staff-registration-status {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .staff-registration-incentive-btn,
+  .staff-registration-deactivate-btn {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+}

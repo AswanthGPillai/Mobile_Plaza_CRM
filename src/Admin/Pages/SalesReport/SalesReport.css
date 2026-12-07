@@ -1,0 +1,552 @@
+
+/* ==============================
+   Sales Report Page
+============================== */
+
+.sales-report-page {
+  --report-bg: #18171c;
+  --report-card: #22202a;
+  --report-border: #35323e;
+  --report-primary: #a78bea;
+  --report-text: #f2eff8;
+  --report-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+  background-color: var(--report-bg);
+  color: var(--report-text);
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.sales-report-page * {
+  box-sizing: border-box;
+}
+
+.sales-report-page button,
+.sales-report-page input,
+.sales-report-page select {
+  font-family: inherit;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.sales-report-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+  background-color: #2d263f;
+  color: var(--report-text);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.sales-report-header {
+  margin-bottom: 20px;
+}
+
+.sales-report-header h1 {
+  margin: 0 0 8px;
+  color: var(--report-text);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sales-report-header p {
+  margin: 0;
+  color: var(--report-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Report Container
+============================== */
+
+.sales-report-container {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px 16px;
+  background-color: var(--report-card);
+  border: 1px solid var(--report-border);
+  border-radius: 12px;
+}
+
+/* ==============================
+   Date Filters
+============================== */
+
+.sales-report-date-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sales-report-date-field {
+  width: 160px;
+  min-width: 0;
+}
+
+/* ==============================
+   Form Fields
+============================== */
+
+.sales-report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sales-report-field label {
+  color: var(--report-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.sales-report-field input,
+.sales-report-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+  background-color: var(--report-card);
+  color: var(--report-text);
+  border: 1px solid var(--report-border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.sales-report-field input:focus,
+.sales-report-field select:focus {
+  border-color: var(--report-primary);
+}
+
+.sales-report-field select {
+  cursor: pointer;
+}
+
+.sales-report-field select option {
+  background-color: var(--report-card);
+  color: var(--report-text);
+}
+
+/* Date Picker */
+
+.sales-report-field input[type='date'] {
+  cursor: pointer;
+}
+
+.sales-report-field input[type='date']
+::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+/* ==============================
+   Quick Date Filter Buttons
+============================== */
+
+.sales-report-quick-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sales-report-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 12px 14px;
+  background-color: #302640;
+  color: #b296f4;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sales-report-filter-btn:hover {
+  background-color: #403254;
+  color: #d0b9ff;
+}
+
+.sales-report-filter-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==============================
+   Staff and Category Filters
+============================== */
+
+.sales-report-other-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sales-report-other-filters .sales-report-field:first-child {
+  width: 135px;
+}
+
+.sales-report-other-filters .sales-report-field:last-child {
+  width: 150px;
+}
+
+/* ==============================
+   Table Wrapper
+============================== */
+
+.sales-report-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Table Scrollbar */
+
+.sales-report-table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.sales-report-table-wrapper::-webkit-scrollbar-track {
+  background-color: var(--report-bg);
+  border-radius: 10px;
+}
+
+.sales-report-table-wrapper::-webkit-scrollbar-thumb {
+  background-color: #494052;
+  border-radius: 10px;
+}
+
+/* ==============================
+   Sales Report Table
+============================== */
+
+.sales-report-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.sales-report-table th {
+  padding: 13px 10px;
+  color: var(--report-muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--report-border);
+}
+
+.sales-report-table td {
+  padding: 12px 10px;
+  color: var(--report-text);
+  font-size: 14px;
+  line-height: 1.5;
+  vertical-align: middle;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--report-border);
+}
+
+.sales-report-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.sales-report-table tbody tr:hover {
+  background-color: #282530;
+}
+
+/* ==============================
+   Table Column Widths
+============================== */
+
+.sales-report-table th:nth-child(1) {
+  width: 11.5%;
+}
+
+.sales-report-table th:nth-child(2) {
+  width: 7%;
+}
+
+.sales-report-table th:nth-child(3) {
+  width: 15%;
+}
+
+.sales-report-table th:nth-child(4) {
+  width: 13%;
+}
+
+.sales-report-table th:nth-child(5) {
+  width: 9%;
+}
+
+.sales-report-table th:nth-child(6) {
+  width: 12.5%;
+}
+
+.sales-report-table th:nth-child(7) {
+  width: 12%;
+}
+
+.sales-report-table th:nth-child(8) {
+  width: 12%;
+}
+
+.sales-report-table th:nth-child(9) {
+  width: 8%;
+}
+
+/* ==============================
+   Payment Status Badges
+============================== */
+
+.sales-report-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Paid Status */
+
+.sales-report-status-paid {
+  background-color: #19382b;
+  color: #6ed6a2;
+}
+
+/* Partial Payment Status */
+
+.sales-report-status-partial {
+  background-color: #493414;
+  color: #ffca78;
+}
+
+/* ==============================
+   Total Summary Row
+============================== */
+
+.sales-report-table tfoot td {
+  padding: 12px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--report-text);
+  border-bottom: 1px solid var(--report-border);
+}
+
+/* ==============================
+   Focus Styles
+============================== */
+
+.sales-report-page button:focus-visible {
+  outline: 2px solid var(--report-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Small Desktop Responsive
+============================== */
+
+@media screen and (max-width: 1280px) {
+
+  .sales-report-page {
+    padding: 22px;
+  }
+
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .sales-report-page {
+    padding: 22px 20px;
+  }
+
+  .sales-report-header h1 {
+    font-size: 23px;
+  }
+
+  .sales-report-container {
+    padding: 16px 12px;
+  }
+
+  .sales-report-date-filters {
+    gap: 10px;
+  }
+
+  .sales-report-quick-filters {
+    gap: 6px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .sales-report-page {
+    padding: 16px;
+  }
+
+  .sales-report-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .sales-report-header {
+    margin-bottom: 18px;
+  }
+
+  .sales-report-header h1 {
+    font-size: 22px;
+  }
+
+  .sales-report-header p {
+    font-size: 13px;
+  }
+
+  .sales-report-container {
+    padding: 12px;
+  }
+
+  .sales-report-date-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sales-report-date-field {
+    width: 100%;
+  }
+
+  .sales-report-quick-filters {
+    grid-column: 1 / -1;
+    gap: 8px;
+  }
+
+  .sales-report-filter-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .sales-report-other-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sales-report-other-filters .sales-report-field:first-child,
+  .sales-report-other-filters .sales-report-field:last-child {
+    width: 100%;
+  }
+
+  .sales-report-field label {
+    font-size: 13px;
+  }
+
+  .sales-report-field input,
+  .sales-report-field select {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .sales-report-table th,
+  .sales-report-table td,
+  .sales-report-table tfoot td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .sales-report-page {
+    padding: 12px;
+  }
+
+  .sales-report-header h1 {
+    font-size: 20px;
+  }
+
+  .sales-report-container {
+    padding: 10px;
+  }
+
+  .sales-report-date-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sales-report-quick-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .sales-report-filter-btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+
+  .sales-report-other-filters {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .sales-report-table {
+    min-width: 850px;
+  }
+
+  .sales-report-table th,
+  .sales-report-table td,
+  .sales-report-table tfoot td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .sales-report-status {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+}

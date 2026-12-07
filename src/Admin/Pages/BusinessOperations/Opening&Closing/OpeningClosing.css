@@ -1,0 +1,453 @@
+
+/* ==============================
+   Opening and Closing Page
+============================== */
+
+.opening-closing-page {
+  --oc-bg: #18171c;
+  --oc-card: #22202a;
+  --oc-border: #35323e;
+  --oc-primary: #a78bea;
+  --oc-text: #f2eff8;
+  --oc-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+  background-color: var(--oc-bg);
+  color: var(--oc-text);
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.opening-closing-page * {
+  box-sizing: border-box;
+}
+
+.opening-closing-page button,
+.opening-closing-page input {
+  font-family: inherit;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.opening-closing-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+  background-color: #2d263f;
+  color: var(--oc-text);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.opening-closing-header {
+  margin-bottom: 18px;
+}
+
+.opening-closing-header h1 {
+  margin: 0 0 8px;
+  color: var(--oc-text);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.opening-closing-header p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--oc-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ==============================
+   Common Card
+============================== */
+
+.opening-closing-card {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+  background-color: var(--oc-card);
+  border: 1px solid var(--oc-border);
+  border-radius: 12px;
+}
+
+.opening-closing-card h2 {
+  margin: 0 0 14px;
+  color: var(--oc-text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ==============================
+   Cash Detail Rows
+============================== */
+
+.opening-closing-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.opening-closing-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.opening-closing-detail-row span {
+  color: var(--oc-text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.opening-closing-detail-row span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.opening-closing-detail-row span:last-child {
+  flex-shrink: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==============================
+   Opening Cash Input Row
+============================== */
+
+.opening-closing-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+
+.opening-closing-input-row .opening-closing-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==============================
+   Form Fields
+============================== */
+
+.opening-closing-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.opening-closing-field label {
+  color: var(--oc-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.opening-closing-field input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+  background-color: var(--oc-card);
+  color: var(--oc-text);
+  border: 1px solid var(--oc-border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+.opening-closing-field input:focus {
+  border-color: var(--oc-primary);
+}
+
+.opening-closing-field input::placeholder {
+  color: #797582;
+}
+
+.opening-closing-field input[readonly] {
+  cursor: default;
+}
+
+/* Remove Number Input Arrows */
+
+.opening-closing-field input[type='number']::-webkit-inner-spin-button,
+.opening-closing-field input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.opening-closing-field input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* ==============================
+   Primary Buttons
+============================== */
+
+.opening-closing-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 12px 16px;
+  background-color: var(--oc-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.opening-closing-primary-btn:hover {
+  background-color: #9675dc;
+}
+
+.opening-closing-primary-btn:active {
+  transform: scale(0.98);
+}
+
+.opening-save-btn {
+  height: 42px;
+}
+
+/* ==============================
+   Saved Opening Cash
+============================== */
+
+.opening-closing-saved {
+  width: 100%;
+}
+
+.opening-closing-entered {
+  margin: 4px 0 0;
+  color: var(--oc-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Closing Cash Form Grid
+============================== */
+
+.opening-closing-form-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    minmax(0, 2fr);
+  gap: 10px;
+  margin-top: 2px;
+}
+
+/* ==============================
+   Closing Form Actions
+============================== */
+
+.opening-closing-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+
+/* ==============================
+   Focus Styles
+============================== */
+
+.opening-closing-page button:focus-visible {
+  outline: 2px solid var(--oc-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .opening-closing-page {
+    padding: 22px 20px;
+  }
+
+  .opening-closing-header h1 {
+    font-size: 23px;
+  }
+
+  .opening-closing-card {
+    padding: 16px;
+  }
+
+  .opening-closing-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .opening-closing-form-grid .opening-closing-field:last-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .opening-closing-page {
+    padding: 16px;
+  }
+
+  .opening-closing-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .opening-closing-header h1 {
+    font-size: 22px;
+  }
+
+  .opening-closing-header p {
+    font-size: 13px;
+  }
+
+  .opening-closing-card {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .opening-closing-card h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .opening-closing-detail-row {
+    gap: 12px;
+    padding: 9px 0;
+  }
+
+  .opening-closing-detail-row span {
+    font-size: 14px;
+  }
+
+  .opening-closing-field label {
+    font-size: 13px;
+  }
+
+  .opening-closing-field input {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .opening-closing-primary-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .opening-save-btn {
+    height: 44px;
+  }
+
+  .opening-closing-entered {
+    font-size: 12px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .opening-closing-page {
+    padding: 12px;
+  }
+
+  .opening-closing-header {
+    margin-bottom: 16px;
+  }
+
+  .opening-closing-header h1 {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .opening-closing-header p {
+    font-size: 13px;
+  }
+
+  .opening-closing-card {
+    padding: 14px 12px;
+  }
+
+  .opening-closing-card h2 {
+    font-size: 15px;
+  }
+
+  .opening-closing-detail-row {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+  }
+
+  .opening-closing-detail-row span {
+    font-size: 13px;
+  }
+
+  .opening-closing-input-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-bottom: 2px;
+  }
+
+  .opening-closing-input-row .opening-closing-field {
+    flex: none;
+    width: 100%;
+  }
+
+  .opening-closing-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .opening-closing-form-grid .opening-closing-field:last-child {
+    grid-column: auto;
+  }
+
+  .opening-closing-primary-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .opening-closing-actions {
+    margin-top: 14px;
+  }
+
+}

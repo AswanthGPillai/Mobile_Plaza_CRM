@@ -1,0 +1,869 @@
+
+/* ==============================
+   My Sales Page
+============================== */
+
+.my-sales-page {
+  --ms-bg: #18171c;
+  --ms-card: #22202a;
+  --ms-border: #35323e;
+  --ms-primary: #a78bea;
+  --ms-text: #f2eff8;
+  --ms-muted: #a39bad;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+
+  background-color: var(--ms-bg);
+  color: var(--ms-text);
+
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.my-sales-page * {
+  box-sizing: border-box;
+}
+
+.my-sales-page button,
+.my-sales-page input,
+.my-sales-page select {
+  font-family: inherit;
+}
+
+/* ==============================
+   Preview Banner
+============================== */
+
+.my-sales-banner {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 22px;
+
+  background-color: #2d263f;
+  color: var(--ms-text);
+  border-radius: 10px;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.my-sales-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.my-sales-heading {
+  min-width: 0;
+}
+
+.my-sales-heading h1 {
+  margin: 0 0 8px;
+
+  color: var(--ms-text);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.my-sales-heading p {
+  margin: 0;
+
+  color: var(--ms-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Primary Button
+============================== */
+
+.my-sales-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  min-height: 40px;
+  padding: 12px 16px;
+
+  background-color: var(--ms-primary);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.my-sales-primary-btn:hover {
+  background-color: #9675dc;
+}
+
+.my-sales-primary-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==============================
+   Secondary Button
+============================== */
+
+.my-sales-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 12px 14px;
+
+  background-color: #302640;
+  color: #b296f4;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.my-sales-secondary-btn:hover {
+  background-color: #403254;
+}
+
+/* ==============================
+   Add Sale Form Container
+============================== */
+
+.my-sales-form-container {
+  width: 100%;
+  min-width: 0;
+  padding: 20px 16px 32px;
+  margin-bottom: 16px;
+
+  background-color: var(--ms-card);
+
+  border: 1px solid var(--ms-border);
+  border-radius: 12px;
+}
+
+.my-sales-form-heading {
+  margin-bottom: 18px;
+}
+
+.my-sales-form-heading h2 {
+  margin: 0 0 6px;
+
+  color: var(--ms-text);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.my-sales-form-heading p {
+  margin: 0;
+
+  color: var(--ms-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ==============================
+   Product Selection Card
+============================== */
+
+.my-sales-product-card {
+  padding: 18px 16px 28px;
+  margin-bottom: 16px;
+
+  border: 1px solid var(--ms-border);
+  border-radius: 12px;
+}
+
+/* ==============================
+   Product Selection Grid
+============================== */
+
+.my-sales-product-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr)
+    minmax(0, 2fr)
+    minmax(0, 0.9fr)
+    auto;
+
+  align-items: end;
+  gap: 10px;
+}
+
+.my-sales-add-item-btn {
+  height: 42px;
+}
+
+/* ==============================
+   Form Fields
+============================== */
+
+.my-sales-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.my-sales-field label {
+  color: var(--ms-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.my-sales-field input,
+.my-sales-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px 12px;
+
+  background-color: var(--ms-card);
+  color: var(--ms-text);
+
+  border: 1px solid var(--ms-border);
+  border-radius: 8px;
+
+  font-size: 14px;
+  outline: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.my-sales-field input:focus,
+.my-sales-field select:focus {
+  border-color: var(--ms-primary);
+}
+
+.my-sales-field input::placeholder {
+  color: #797582;
+}
+
+.my-sales-field select {
+  cursor: pointer;
+}
+
+.my-sales-field select option {
+  background-color: var(--ms-card);
+  color: var(--ms-text);
+}
+
+/* ==============================
+   Date Input
+============================== */
+
+.my-sales-field input[type='date'] {
+  cursor: pointer;
+}
+
+.my-sales-field input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+/* ==============================
+   Remove Number Input Arrows
+============================== */
+
+.my-sales-field input[type='number']::-webkit-inner-spin-button,
+.my-sales-field input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.my-sales-field input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* ==============================
+   Payment Card
+============================== */
+
+.my-sales-payment-card {
+  padding: 18px 16px 16px;
+
+  border: 1px solid var(--ms-border);
+  border-radius: 12px;
+}
+
+.my-sales-payment-card h3 {
+  margin: 0 0 14px;
+
+  color: var(--ms-text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ==============================
+   Payment Grid
+============================== */
+
+.my-sales-payment-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.my-sales-submit-row {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+
+/* ==============================
+   Sales History Container
+============================== */
+
+.my-sales-list-container {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 16px 16px;
+
+  background-color: var(--ms-card);
+
+  border: 1px solid var(--ms-border);
+  border-radius: 12px;
+}
+
+/* ==============================
+   Date Filters
+============================== */
+
+.my-sales-date-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.my-sales-date-field {
+  width: 160px;
+  min-width: 0;
+}
+
+/* ==============================
+   Quick Date Filters
+============================== */
+
+.my-sales-quick-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.my-sales-quick-filters button {
+  height: 40px;
+}
+
+/* ==============================
+   Table Wrapper
+============================== */
+
+.my-sales-table-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==============================
+   Table Scrollbar
+============================== */
+
+.my-sales-table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.my-sales-table-wrapper::-webkit-scrollbar-track {
+  background-color: var(--ms-bg);
+  border-radius: 10px;
+}
+
+.my-sales-table-wrapper::-webkit-scrollbar-thumb {
+  background-color: #494052;
+  border-radius: 10px;
+}
+
+/* ==============================
+   Sales Table
+============================== */
+
+.my-sales-table {
+  width: 100%;
+  min-width: 1000px;
+
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.my-sales-table th {
+  padding: 13px 10px;
+
+  color: var(--ms-muted);
+  font-size: 13px;
+  font-weight: 500;
+
+  border-bottom: 1px solid var(--ms-border);
+  white-space: nowrap;
+}
+
+.my-sales-table td {
+  padding: 14px 10px;
+
+  color: var(--ms-text);
+  font-size: 14px;
+  line-height: 1.5;
+
+  vertical-align: middle;
+  white-space: nowrap;
+
+  border-bottom: 1px solid var(--ms-border);
+}
+
+.my-sales-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.my-sales-table tbody tr:hover {
+  background-color: #282530;
+}
+
+/* ==============================
+   Table Column Widths
+============================== */
+
+.my-sales-table th:nth-child(1) {
+  width: 8%;
+}
+
+.my-sales-table th:nth-child(2) {
+  width: 11%;
+}
+
+.my-sales-table th:nth-child(3) {
+  width: 25%;
+}
+
+.my-sales-table th:nth-child(4) {
+  width: 6%;
+}
+
+.my-sales-table th:nth-child(5) {
+  width: 12%;
+}
+
+.my-sales-table th:nth-child(6) {
+  width: 9%;
+}
+
+.my-sales-table th:nth-child(7) {
+  width: 8%;
+}
+
+.my-sales-table th:nth-child(8) {
+  width: 7%;
+}
+
+.my-sales-table th:nth-child(9) {
+  width: 14%;
+}
+
+/* ==============================
+   Payment Split
+============================== */
+
+.my-sales-payment-split {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   Payment Status
+============================== */
+
+.my-sales-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 9px;
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Paid Status */
+
+.my-sales-status-paid {
+  background-color: #19382b;
+  color: #6ed6a2;
+}
+
+/* Pending Status */
+
+.my-sales-status-pending {
+  background-color: #493414;
+  color: #ffca78;
+}
+
+/* ==============================
+   Locked Sale
+============================== */
+
+.my-sales-locked {
+  color: var(--ms-muted);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ==============================
+   Edit Sale Button
+============================== */
+
+.my-sales-edit-btn {
+  padding: 7px 11px;
+
+  background-color: #302640;
+  color: #b296f4;
+
+  border: none;
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.my-sales-edit-btn:hover {
+  background-color: #403254;
+}
+
+/* ==============================
+   Focus Styles
+============================== */
+
+.my-sales-page button:focus-visible {
+  outline: 2px solid var(--ms-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Small Desktop Responsive
+============================== */
+
+@media screen and (max-width: 1280px) {
+
+  .my-sales-page {
+    padding: 22px;
+  }
+
+  .my-sales-product-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .my-sales-product-row .my-sales-field:nth-child(3) {
+    grid-column: span 2;
+  }
+
+  .my-sales-add-item-btn {
+    grid-column: span 3;
+  }
+
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+  .my-sales-page {
+    padding: 22px 20px;
+  }
+
+  .my-sales-heading h1 {
+    font-size: 23px;
+  }
+
+  .my-sales-form-heading h2 {
+    font-size: 22px;
+  }
+
+  .my-sales-form-container {
+    padding: 16px;
+  }
+
+  .my-sales-product-card,
+  .my-sales-payment-card {
+    padding: 14px;
+  }
+
+  .my-sales-product-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .my-sales-product-row .my-sales-field:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .my-sales-add-item-btn {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .my-sales-list-container {
+    padding: 14px 12px;
+  }
+
+}
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .my-sales-page {
+    padding: 16px;
+  }
+
+  .my-sales-banner {
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .my-sales-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .my-sales-heading h1 {
+    font-size: 22px;
+  }
+
+  .my-sales-heading p,
+  .my-sales-form-heading p {
+    font-size: 13px;
+  }
+
+  .my-sales-form-heading h2 {
+    font-size: 20px;
+  }
+
+  .my-sales-primary-btn,
+  .my-sales-secondary-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .my-sales-form-container {
+    padding: 14px;
+  }
+
+  .my-sales-field label {
+    font-size: 13px;
+  }
+
+  .my-sales-field input,
+  .my-sales-field select {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .my-sales-add-item-btn {
+    height: 44px;
+  }
+
+  .my-sales-payment-card h3 {
+    font-size: 16px;
+  }
+
+  .my-sales-payment-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .my-sales-payment-row .my-sales-field:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .my-sales-date-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .my-sales-date-field {
+    width: 100%;
+  }
+
+  .my-sales-quick-filters {
+    grid-column: 1 / -1;
+  }
+
+  .my-sales-list-container {
+    padding: 12px 10px;
+  }
+
+  .my-sales-table {
+    min-width: 900px;
+  }
+
+  .my-sales-table th,
+  .my-sales-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+}
+
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
+@media screen and (max-width: 480px) {
+
+  .my-sales-page {
+    padding: 12px;
+  }
+
+  .my-sales-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .my-sales-heading h1 {
+    font-size: 20px;
+  }
+
+  .my-sales-header .my-sales-primary-btn {
+    width: 100%;
+  }
+
+  .my-sales-form-container {
+    padding: 12px;
+  }
+
+  .my-sales-form-heading h2 {
+    font-size: 18px;
+  }
+
+  .my-sales-product-card,
+  .my-sales-payment-card {
+    padding: 12px;
+  }
+
+  .my-sales-product-row,
+  .my-sales-payment-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .my-sales-product-row .my-sales-field:nth-child(3),
+  .my-sales-payment-row .my-sales-field:last-child {
+    grid-column: auto;
+  }
+
+  .my-sales-add-item-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .my-sales-submit-row .my-sales-primary-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .my-sales-date-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .my-sales-quick-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .my-sales-quick-filters button {
+    width: 100%;
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+
+  .my-sales-list-container {
+    padding: 10px;
+  }
+
+  .my-sales-table {
+    min-width: 850px;
+  }
+
+  .my-sales-table th,
+  .my-sales-table td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .my-sales-payment-split {
+    font-size: 11px;
+  }
+
+  .my-sales-status {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .my-sales-locked {
+    font-size: 11px;
+  }
+
+}
